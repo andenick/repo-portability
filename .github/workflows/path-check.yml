@@ -1,26 +1,6 @@
 # Reusable workflow: scan the calling repository for private paths.
 # Callers: see README.md. Pin the full commit SHA of this repository.
 name: path-check
-#   on: [push, pull_request]
-#   jobs:
-#     path-check:
-#       uses: <owner>/<repo>/.github/workflows/path-check.yml@<sha>   # pin the full commit SHA
-#       with:
-#         visibility: public
-#         history: true
-#
-# Until the checker repository is published, a caller must NOT carry a live placeholder `uses:` line
-# (`<owner>/<repo>`, `<sha>`): GitHub rejects the file and marks every push as failed, even with
-# `on: workflow_dispatch`. Keep the `uses:` block as a comment and give the job a no-op step instead:
-#
-#   on: workflow_dispatch
-#   jobs:
-#     path-check:
-#       runs-on: ubuntu-latest
-#       steps:
-#         - run: echo "path-check is not enabled yet; see the comment at the top of this file"
-#
-name: path-check
 on:
   workflow_call:
     inputs:
