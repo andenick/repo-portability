@@ -1,0 +1,73 @@
+# Reusable workflow: scan a repository for private paths (Portable Paths Standard, section 6).
+# Place at .github/workflows/path-check.yml in the repository that holds the shared checker.
+#
+# A calling repository carries this ~10-line file as .github/workflows/path-check-call.yml:
+#
+#   name: path-check
+#   on: [push, pull_request]
+#   jobs:
+#     path-check:
+#       uses: <owner>/<repo>/.github/workflows/path-check.yml@<sha>   # pin the full commit SHA
+#       with:
+#         visibility: public
+#         history: true
+#
+# Until the checker repository is published, a caller must NOT carry a live placeholder `uses:` line
+# (`<owner>/<repo>`, `<sha>`): GitHub rejects the file and marks every push as failed, even with
+# `on: workflow_dispatch`. Keep the `uses:` block as a comment and give the job a no-op step instead:
+#
+#   on: workflow_dispatch
+#   jobs:
+#     path-check:
+#       runs-on: ubuntu-latest
+#       steps:
+#         - run: echo "path-check is not enabled yet; see the comment at the top of this file"
+#
+name: path-check
+on:
+  workflow_call:
+    inputs:
+      visibility:
+        type: string
+        default: public
+      history:
+        type: boolean
+        default: false
+      checker_repository:
+        description: owner/name of the repository that holds scan_paths.py
+        type: string
+        required: true
+      checker_ref:
+        description: full commit SHA of the checker to run
+        type: string
+        required: true
+      checker_path:
+        type: string
+        default: scripts/scan_paths.py
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository with full history
+        uses: actions/checkout@<pinned-sha>   # replace with the full commit SHA of the release you trust
+        with:
+          fetch-depth: 0
+          path: target
+      - name: Check out the checker
+        uses: actions/checkout@<pinned-sha>   # same pin as above
+        with:
+          repository: ${{ inputs.checker_repository }}
+          ref: ${{ inputs.checker_ref }}
+          path: checker
+      - uses: actions/setup-python@<pinned-sha>   # same rule
+        with:
+          python-version: "3.12"
+      - name: Scan HEAD (and history when asked)
+        run: |
+          flags="--head target"
+          if [ "${{ inputs.history }}" = "true" ]; then flags="$flags --history target"; fi
+          python "checker/${{ inputs.checker_path }}" $flags --visibility "${{ inputs.visibility }}"

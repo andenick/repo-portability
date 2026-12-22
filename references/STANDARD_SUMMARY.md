@@ -1,0 +1,3 @@
+# Standard summary
+
+The Portable Paths Standard keeps private paths out of a repository and puts a portable setup in: it sorts every path-like match into six classes (private-absolute, workspace-internal, private-name, third-party-default, placeholder, generated-state), sets one resolution module and one precedence order for code, defines the clone-to-first-run setup contract, and scores ten setup items out of ten. This skill is its checker; the standard itself is the authority and this page restates none of it. Run `python "${CLAUDE_SKILL_DIR}/scripts/scan_paths.py" --where` to print the standard's location in the owner's workspace and the default location of the private-name list.

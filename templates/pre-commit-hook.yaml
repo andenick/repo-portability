@@ -1,0 +1,11 @@
+# Add to .pre-commit-config.yaml.  Copy scripts/scan_paths.py into the repository (for example
+# to scripts/portable_paths/scan_paths.py) or point `entry` at a shared checkout.
+repos:
+  - repo: local
+    hooks:
+      - id: portable-paths
+        name: private paths and private names
+        entry: python scripts/portable_paths/scan_paths.py --head . --visibility public
+        language: system
+        pass_filenames: false
+        always_run: true

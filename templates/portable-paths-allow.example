@@ -1,0 +1,12 @@
+# Copy to .portable-paths-allow in the repository root.  One [[allow]] table per exemption.
+# Every entry needs reason, owner and review_by (a date).  An entry without all three does not apply
+# and is reported as a WARN; an entry past review_by does not apply and is reported as expired.
+# Keep entries narrow: a path glob and, where possible, a pattern that matches the line.
+# An inline comment "portable-paths: allow" on a single line exempts that line only.
+
+[[allow]]
+path = "docs/windows-install.md"          # glob, relative to the repository root, forward slashes
+pattern = "Program Files"                 # optional regex searched in the line
+reason = "Documents the default vendor install location on Windows; the code reads an environment variable first"
+owner = "repository-maintainer"
+review_by = 2027-06-30

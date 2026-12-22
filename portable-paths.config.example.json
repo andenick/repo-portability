@@ -1,0 +1,10 @@
+{
+ "_note": "Copy to portable-paths.local.json beside SKILL.md (never commit it), or to ~/.config/portable-paths/config.json.",
+ "denylist": "/path/to/private/denylist.txt",
+ "allowlist": "/path/to/private/allowlist.txt",
+ "standard": "/path/to/PORTABLE_PATHS_STANDARD.md",
+ "workspace_rules": [
+  ["WI-EXAMPLE-ROOT", "\\bMyWorkspace[\\\\/]+(?:Members|Projects)\\b"],
+  ["WI-EXAMPLE-ARCHIVE", "MyArchive"]
+ ]
+}
